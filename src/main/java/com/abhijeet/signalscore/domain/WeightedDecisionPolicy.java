@@ -23,7 +23,7 @@ public final class WeightedDecisionPolicy implements DecisionPolicy {
         // Weighted blend — the "beyond credit score" model.
         double composite = 0.40 * stability + 0.35 * reliability + 0.25 * cashflow;
         int score = BASE_SCORE + (int) Math.round(composite * SCORE_RANGE)
-                - 20 * f.missedPaymentCount;
+                - 20 * f.missedPaymentCount();
         score = Math.max(300, Math.min(900, score));
 
         CreditOffer.RiskBand band = CreditOffer.RiskBand.fromScore(score);
