@@ -6,7 +6,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/ABHIJEET-MUNESHWAR/SignalScore)](https://github.com/ABHIJEET-MUNESHWAR/SignalScore/commits)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Java](https://img.shields.io/badge/Java-25-orange.svg)](https://openjdk.org/projects/jdk/25/)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.0-green.svg)](https://spring.io/projects/spring-boot)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.16-green.svg)](https://spring.io/projects/spring-boot)
 
 > A **real-time financial-signals credit decision engine** — the "look beyond the credit
 > score" brain behind LoanForge. SignalScore consumes bank-linking/transaction signal events
