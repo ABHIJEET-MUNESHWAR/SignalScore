@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: signalscore
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+
+server:
+  port: ${PORT:8081}
+  shutdown: graceful
+
+signalscore:
+  topics:
+    signals: signals.raw
+  llm:
+    enabled: ${LLM_ENABLED:false}
+    base-url: ${LLM_URL:http://localhost:11434}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  metrics:
+    tags:
+      application: signalscore
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    tracing:
+      endpoint: ${OTLP_ENDPOINT:http://localhost:4318/v1/traces}
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      llm:
+        sliding-window-size: 20
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+  ratelimiter:
+    instances:
+      decision-api:
+        limit-for-period: 500
+        limit-refresh-period: 1s
+        timeout-duration: 200ms
+  timelimiter:
+    instances:
+      llm:
+        timeout-duration: 2s
+
+logging:
+  pattern:
+    level: "%5p [${spring.application.name},%X{traceId:-},%X{spanId:-}]"
+  level:
+    com.abhijeet.signalscore: INFO

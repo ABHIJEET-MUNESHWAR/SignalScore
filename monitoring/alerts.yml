@@ -1,0 +1,27 @@
+groups:
+  - name: signalscore-slo
+    rules:
+      - alert: HighDecisionLatencyP99
+        expr: histogram_quantile(0.99, sum(rate(signalscore_decide_seconds_bucket[5m])) by (le)) > 0.2
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "Decision p99 latency > 200ms"
+      - alert: LlmCircuitOpen
+        expr: resilience4j_circuitbreaker_state{name="llm",state="open"} == 1
+        for: 1m
+        labels: { severity: warning }
+        annotations:
+          summary: "LLM rationale circuit OPEN (using template fallback)"
+      - alert: HighDeclineRate
+        expr: sum(rate(signalscore_decisions_total{band="DECLINE"}[15m])) / sum(rate(signalscore_decisions_total[15m])) > 0.7
+        for: 15m
+        labels: { severity: warning }
+        annotations:
+          summary: "Decline rate above 70% — review policy or signal feed"
+      - alert: SignalIngestStalled
+        expr: rate(signalscore_signals_ingested_total[10m]) == 0
+        for: 10m
+        labels: { severity: critical }
+        annotations:
+          summary: "No signals ingested in 10m — Kafka feed may be down"
