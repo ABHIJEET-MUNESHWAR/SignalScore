@@ -51,12 +51,12 @@ public final class WeightedDecisionPolicy implements DecisionPolicy {
     }
 
     private BigDecimal riskPrice(CreditOffer.RiskBand band) {
-        return switch (band) {
+        return (switch (band) {
             case A -> new BigDecimal("0.16");
             case B -> new BigDecimal("0.20");
             case C -> new BigDecimal("0.26");
             case D -> new BigDecimal("0.32");
             case DECLINE -> BigDecimal.ZERO;
-        }.setScale(4, RoundingMode.HALF_EVEN);
+        }).setScale(4, RoundingMode.HALF_EVEN);
     }
 }
